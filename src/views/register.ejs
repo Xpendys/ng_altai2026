@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Регистрация — TopTopWB</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>Регистрация в личный кабинет</h1>
+    <% if (error) { %>
+      <p class="error"><%= error %></p>
+    <% } %>
+    <form method="post" action="/register" class="card">
+      <label>
+        Телефон (РФ)
+        <input type="tel" name="phone" required placeholder="+79991234567" value="<%= values.phone || '' %>" />
+      </label>
+      <label>
+        E-mail
+        <input type="email" name="email" required value="<%= values.email || '' %>" />
+      </label>
+      <label>
+        Пароль
+        <input type="password" name="password" minlength="6" required />
+      </label>
+      <label>
+        Подтверждение пароля
+        <input type="password" name="confirmPassword" minlength="6" required />
+      </label>
+
+      <fieldset>
+        <legend>Интересующие выкупы</legend>
+        <label class="checkbox">
+          <input
+            type="checkbox"
+            name="marketplaces"
+            value="ozon"
+            <%= (values.marketplaces || []).includes('ozon') ? 'checked' : '' %>
+          /> Ozon
+        </label>
+        <label class="checkbox">
+          <input
+            type="checkbox"
+            name="marketplaces"
+            value="wildberries"
+            <%= (values.marketplaces || []).includes('wildberries') ? 'checked' : '' %>
+          /> Wildberries
+        </label>
+      </fieldset>
+
+      <button type="submit">Создать аккаунт</button>
+      <a href="/login">Уже есть аккаунт? Войти</a>
+    </form>
+  </main>
+</body>
+</html>
