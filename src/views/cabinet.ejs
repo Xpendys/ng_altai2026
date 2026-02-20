@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Личный кабинет — TopTopWB</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div>
+        <h1>Личный кабинет</h1>
+        <p><strong><%= user.email %></strong> · <%= user.phone %></p>
+      </div>
+      <form method="post" action="/logout">
+        <button type="submit" class="ghost">Выйти</button>
+      </form>
+    </header>
+
+    <nav class="tabs">
+      <a href="/cabinet?tab=home" class="<%= activeTab === 'home' ? 'active' : '' %>">Главная</a>
+      <a href="/cabinet?tab=stats" class="<%= activeTab === 'stats' ? 'active' : '' %>">Статистика выкупов</a>
+    </nav>
+
+    <% if (activeTab === 'home') { %>
+      <section class="card">
+        <h2>Главная</h2>
+        <p>Добро пожаловать! Выбранные выкупы: <%= user.marketplaces.join(', ') %>.</p>
+        <p>Здесь можно добавить следующие блоки: профиль, баланс, тариф и уведомления.</p>
+      </section>
+    <% } %>
+
+    <% if (activeTab === 'stats') { %>
+      <section class="card">
+        <h2>Статистика выкупов</h2>
+        <% if (stats.warning) { %>
+          <p class="warning"><%= stats.warning %></p>
+        <% } %>
+
+        <% if (!stats.rows.length) { %>
+          <p>Пока нет данных.</p>
+        <% } else { %>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <% Object.keys(stats.rows[0]).forEach((col) => { %>
+                    <th><%= col %></th>
+                  <% }) %>
+                </tr>
+              </thead>
+              <tbody>
+                <% stats.rows.forEach((row) => { %>
+                  <tr>
+                    <% Object.values(row).forEach((value) => { %>
+                      <td><%= value %></td>
+                    <% }) %>
+                  </tr>
+                <% }) %>
+              </tbody>
+            </table>
+          </div>
+        <% } %>
+      </section>
+    <% } %>
+  </main>
+</body>
+</html>
